@@ -1,0 +1,83 @@
+@use '../mixins' as m;
+@use '../vars';
+@use 'sass:math';
+
+section.selected-projects {
+  background: black;
+  color: white;
+  padding-bottom: 4rem;
+
+  .content {
+    @include m.flex-center;
+    align-items: stretch;
+    flex-direction: column;
+
+    .header {
+      @include m.flex-center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+
+      h1 {
+        font-size: 3rem;
+      }
+
+      .button {
+        @include m.button-arrow;
+      }
+    }
+
+    .project-cards {
+      // background: gray;
+      // border: 2px dotted white;
+      height: 45vw;
+      @include m.flex-center;
+
+      .project-card {
+        position: absolute;
+        transition: transform 0.4s;
+
+        img {
+          width: min(24vw, 300px);
+        }
+
+        &.active {
+          z-index: 10;
+        }
+      }
+
+      @for $i from 1 through 6 {
+        .project-card:nth-of-type(#{$i}) {
+          $start: $i - 3;
+          transform-origin: center center;
+          transform: translate($start * 11vw - 4vw, abs($start) * 2vw - 1vw) rotate($start * 7deg - 3deg);
+
+          &:hover {
+            transform: translate($start * 12vw - 3vw, abs($start) * 1vw - 1vw) rotate($start * 2deg - 2deg);
+          }
+        }
+      }
+    }
+
+    .project-description {
+      align-self: center;
+      max-width: 20rem;
+      text-align: center;
+      font-size: 0.9rem;
+      will-change: opacity;
+      transition: opacity 0.2s;
+
+      &.hidden {
+        opacity: 0;
+      }
+
+      p.title {
+        margin-bottom: 0.2rem;
+      }
+
+      p.desc {
+        color: var(--font-color-gray);
+        font-weight: 300;
+      }
+    }
+  }
+}

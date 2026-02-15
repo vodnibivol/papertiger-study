@@ -1,0 +1,72 @@
+@use '../vars';
+@use '../mixins' as m;
+
+header {
+  // background: #ffffffdd;
+  // backdrop-filter: blur(10px);
+  background: #fff;
+  z-index: 999;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+
+  // border: 2px dotted black;
+  height: 5.625rem;
+  padding: 2rem;
+
+  @include m.flex-center;
+  justify-content: space-between;
+
+  transition: all 0.3s;
+
+  &.scroll-down,
+  &.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &.scrolled-down {
+    height: 3.8rem;
+    padding: 1.5rem;
+    border-bottom: 1px solid #eee;
+
+    .left h1 {
+      font-size: 3rem;
+    }
+  }
+
+  .left h1 {
+    transition: all 0.3s;
+    font-size: 3rem;
+    // transform: translateY(-5%);
+  }
+
+  .center {
+    display: flex;
+    gap: 1.5rem;
+    // font-weight: 300;
+  }
+
+  .right {
+    font-family: 'Suisseworks', Times, serif;
+    font-style: italic;
+    font-size: 0.9rem;
+
+    background: white;
+    color: black;
+  }
+
+  @include m.tablet {
+    height: 3rem;
+    padding: 1.5rem;
+
+    .left h1 {
+      font-size: 2.3rem;
+    }
+
+    .center {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,38 @@
+footer {
+  color: #fff;
+  // border-color: #fff;
+  // color: white !important;
+  // background: yellow;
+  overflow: hidden;
+  // height: 100vh;
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 2rem;
+    font-size: 0.9rem;
+    // height: 100%;
+
+    .middle {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20em;
+
+      .links {
+        display: flex;
+        gap: 1rem;
+      }
+    }
+
+    .bottom {
+      display: flex;
+      justify-content: space-between;
+
+      .links {
+        display: flex;
+        gap: 1rem;
+      }
+    }
+  }
+}

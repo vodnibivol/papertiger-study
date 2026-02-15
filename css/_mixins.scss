@@ -1,0 +1,31 @@
+@use './vars';
+
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin button-arrow {
+  border-color: white;
+  color: white;
+  padding: 1rem 1.3rem;
+  mix-blend-mode: difference;
+}
+
+// media queries
+
+$bp-tablet: 992px; // <992 => tablet
+$bp-mobile: 480px; // <480 => mobile
+
+@mixin tablet {
+  @media screen and (max-width: $bp-tablet) {
+    @content;
+  }
+}
+
+@mixin mobile {
+  @media screen and (max-width: $bp-mobile) {
+    @content;
+  }
+}

@@ -1,0 +1,259 @@
+@use './fonts';
+@use './vars';
+@use './mixins' as m;
+
+@use './sections/header';
+@use './sections/hero';
+@use './sections/clients';
+@use './sections/projects';
+@use './sections/what-do-we-do';
+@use './sections/moving-text';
+@use './sections/news';
+@use './sections/footer';
+
+// GENERAL
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  overscroll-behavior: none;
+}
+
+body {
+  background: #000;
+  color: black;
+  font-family: var(--font-regular);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  // position: fixed;
+  width: 100%;
+  // overflow: clip;
+  // overflow-y: scroll;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: normal;
+}
+
+h1 {
+  font-family: var(--font-condensed);
+  font-size: 4rem;
+  text-transform: uppercase;
+}
+
+h1.clipped {
+  // border: 1px solid red;
+
+  &::before {
+    content: '';
+    display: table;
+    margin-bottom: calc(-0.5lh + 0.25em);
+  }
+
+  &::after {
+    content: '';
+    display: table;
+    margin-top: calc(-0.5lh + 0.42em);
+  }
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+section {
+  padding: 2rem;
+  background: #fff;
+}
+
+em {
+  font-family: var(--font-italic);
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+// CLASSES
+
+body.no-scroll {
+  #smooth-content {
+    height: 100%;
+    overflow: hidden;
+  }
+}
+
+#mobile-disabled-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100svw;
+  height: 100svh;
+  background: #ffffffcc;
+  backdrop-filter: blur(20px);
+  z-index: 9999;
+
+  @include m.flex-center;
+  display: none;
+}
+
+@include m.tablet {
+  #smooth-content {
+    pointer-events: none !important;
+    height: 100% !important;
+  }
+
+  #mobile-disabled-banner {
+    display: flex;
+    pointer-events: none;
+    user-select: none;
+  }
+}
+
+#smooth-content {
+  will-change: transform;
+}
+
+.button {
+  cursor: pointer;
+  border: 2px solid black;
+  padding: 6px 12px;
+  font-family: var(--font-italic);
+  font-style: italic;
+  position: relative;
+  @include m.flex-center;
+  gap: 0.7em;
+
+  &.fill-hover {
+    background: transparent;
+
+    // &::after {
+    //   content: '';
+    //   background: white;
+    //   mix-blend-mode: difference;
+    //   width: 0%;
+    //   height: 100%;
+    //   position: absolute;
+    //   top: 0;
+    //   left: 0;
+    //   transition: width 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+    // }
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.85, 0);
+      transform-origin: center 80%;
+      width: 100%;
+      height: 100%;
+      background: white;
+      mix-blend-mode: difference;
+      transition: 0.75s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+
+    &:hover::after {
+      transform: translate(-50%, -50%);
+    }
+  }
+
+  &.arrow-right {
+    position: relative;
+    overflow: clip;
+
+    span,
+    img {
+      transition:
+        transform 0.3s,
+        color 0.75s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+
+    img {
+      filter: invert(1);
+      mix-blend-mode: difference;
+      height: 0.8rem;
+
+      &:first-of-type {
+        position: absolute;
+        left: -25px;
+        opacity: 0;
+      }
+
+      &:last-of-type {
+        opacity: 1;
+      }
+    }
+
+    &:hover {
+      span {
+        transform: translateX(25px);
+      }
+
+      img {
+        transform: translateX(45px);
+
+        &:first-of-type {
+          opacity: 1;
+        }
+
+        &:last-of-type {
+          opacity: 0;
+        }
+      }
+    }
+  }
+}
+
+.underline-hover {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 100%;
+    transform: scaleX(0%);
+    height: 1px;
+    background: #fff;
+    mix-blend-mode: difference;
+
+    transition: transform 0.4s ease-out;
+    transform-origin: 100%;
+  }
+
+  &:hover::after {
+    transform-origin: 0%;
+    transform: scaleX(100%);
+  }
+}
+
+.underlined {
+  text-decoration: underline !important;
+}
+
+.font-mono {
+  font-family: 'Dmmono', monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.01rem;
+  line-height: 1.2;
+}
+
+.uppercase {
+  text-transform: uppercase;
+}
+
+body.loading [data-cloak] {
+  visibility: hidden !important;
+}

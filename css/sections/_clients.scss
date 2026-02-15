@@ -1,0 +1,49 @@
+@use '../mixins' as m;
+
+section.clients {
+  .content {
+    padding: 4rem;
+    @include m.flex-center;
+    flex-direction: column;
+
+    h1 {
+      font-size: 5.3rem;
+    }
+
+    .client-list {
+      @include m.flex-center;
+      gap: 2rem;
+      font-size: 0.85rem;
+
+      .left {
+        text-align: right;
+      }
+    }
+  }
+
+  @include m.tablet {
+    .content {
+      h1 {
+        font-size: 3rem;
+      }
+    }
+  }
+}
+
+section.clients-footer {
+  .content {
+    @include m.flex-center;
+    flex-direction: column;
+
+    .logo-array {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1rem 2rem;
+      padding: 3rem;
+
+      img {
+        width: 100%;
+      }
+    }
+  }
+}

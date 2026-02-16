@@ -1,7 +1,7 @@
 'use sctrict';
 
-import { render } from './modules/_render.js';
-import { Events } from './modules/_events.js';
+import { render } from './modules/render.js';
+import { Events } from './modules/events.js';
 
 const Main = (function () {
   // INIT

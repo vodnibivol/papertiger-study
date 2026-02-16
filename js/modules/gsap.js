@@ -1,4 +1,4 @@
-import { $, $$ } from './_utils.js';
+import { $, $$ } from './utils.js';
 
 export const Gsap = {
   create() {

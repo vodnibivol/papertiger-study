@@ -1,4 +1,4 @@
-import { $, shuffledArray, _renderString, _repeatString } from './_utils.js';
+import { $, shuffledArray, _renderString, _repeatString } from './utils.js';
 
 function renderProjectCards() {
   const HTMLTemplate = $('template[for="project-card"]').innerHTML;

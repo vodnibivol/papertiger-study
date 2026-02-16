@@ -1,5 +1,5 @@
-import { $, $$ } from './_utils.js';
-import { Gsap } from './_gsap.js';
+import { $, $$ } from './utils.js';
+import { Gsap } from './gsap.js';
 
 export const Events = (function () {
   function initProjectCardEvents() {

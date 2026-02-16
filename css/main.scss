@@ -32,10 +32,7 @@ body {
 }
 
 main {
-  // position: fixed;
   width: 100%;
-  // overflow: clip;
-  // overflow-y: scroll;
 }
 
 h1,
@@ -97,8 +94,8 @@ body.no-scroll {
   position: fixed;
   top: 0;
   left: 0;
-  width: 100svw;
-  height: 100svh;
+  width: 100vw;
+  height: 100vh;
   background: #ffffffcc;
   backdrop-filter: blur(20px);
   z-index: 9999;
@@ -108,9 +105,13 @@ body.no-scroll {
 }
 
 @include m.tablet {
+  html,
+  body,
+  #smooth-wrapper,
   #smooth-content {
     pointer-events: none !important;
     height: 100% !important;
+    overflow: hidden;
   }
 
   #mobile-disabled-banner {
@@ -136,18 +137,6 @@ body.no-scroll {
 
   &.fill-hover {
     background: transparent;
-
-    // &::after {
-    //   content: '';
-    //   background: white;
-    //   mix-blend-mode: difference;
-    //   width: 0%;
-    //   height: 100%;
-    //   position: absolute;
-    //   top: 0;
-    //   left: 0;
-    //   transition: width 0.6s cubic-bezier(0.19, 1, 0.22, 1);
-    // }
 
     &::after {
       content: '';
